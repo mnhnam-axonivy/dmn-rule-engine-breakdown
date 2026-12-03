@@ -1,0 +1,18 @@
+name: CI-Build
+
+# the Ivy projects, with the shared build of the Axon Ivy Market: mvn clean verify in the root of the repository
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  build:
+    uses: axonivy-market/github-workflows/.github/workflows/ci.yml@v14

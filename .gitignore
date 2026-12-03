@@ -1,0 +1,24 @@
+# general
+Thumbs.db
+.DS_Store
+*~
+*.log
+
+# java
+*.class
+hs_err_pid*
+
+# maven
+target/
+
+# ivy
+classes/
+src_generated/dataclass/
+
+# node: the rest is in rule-engine-vscode/.gitignore
+node_modules/
+
+# IDE settings stay local
+.idea/
+*.iml
+.vscode/
