@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="_definitions" name="generated-rule" namespace="https://axonivy.com/dmn/generated-rule" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" exporter="Axon Ivy">
+  <description>Created with New DMN Rule. Input: com.axonivy.utils.rule.engine.test.TestData. Output: com.axonivy.utils.rule.engine.test.Recommendation.</description>
+  <itemDefinition id="_type_1" name="tTestData" isCollection="false">
+    <itemComponent id="_type_1_1" name="customer" isCollection="false">
+      <typeRef>tCustomer</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_2" name="amount" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_3" name="purchaseAmount" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_4" name="type" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_5" name="quantity" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_6" name="orderDate" isCollection="false">
+      <typeRef>date</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_7" name="orderedAt" isCollection="false">
+      <typeRef>date and time</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_8" name="openingTime" isCollection="false">
+      <typeRef>time</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_9" name="positions" isCollection="false">
+      <typeRef>tAddressList</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_10" name="discount" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_11" name="approved" isCollection="false">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_12" name="nextStep" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_13" name="dueDate" isCollection="false">
+      <typeRef>date</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_14" name="deliveredAt" isCollection="false">
+      <typeRef>date and time</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_15" name="recommendation" isCollection="false">
+      <typeRef>tRecommendation</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_16" name="labels" isCollection="false">
+      <typeRef>tStringList</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_17" name="points" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_18" name="errorCode" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_19" name="errorMessage" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <itemDefinition id="_type_2" name="tCustomer" isCollection="false">
+    <itemComponent id="_type_2_1" name="name" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_2_2" name="age" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_2_3" name="vip" isCollection="false">
+      <typeRef>boolean</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_2_4" name="birthday" isCollection="false">
+      <typeRef>date</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_2_5" name="lastContact" isCollection="false">
+      <typeRef>date and time</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_2_6" name="tags" isCollection="false">
+      <typeRef>tStringList</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_2_7" name="address" isCollection="false">
+      <typeRef>tAddress</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <itemDefinition id="_type_3" name="tStringList" isCollection="true">
+    <typeRef>string</typeRef>
+  </itemDefinition>
+  <itemDefinition id="_type_4" name="tAddress" isCollection="false">
+    <itemComponent id="_type_4_1" name="city" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_4_2" name="country" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <itemDefinition id="_type_5" name="tAddressList" isCollection="true">
+    <typeRef>tAddress</typeRef>
+  </itemDefinition>
+  <itemDefinition id="_type_6" name="tRecommendation" isCollection="false">
+    <itemComponent id="_type_6_1" name="product" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_6_2" name="score" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_6_3" name="validUntil" isCollection="false">
+      <typeRef>date</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <inputData id="_input_1" name="testData">
+    <variable id="_input_1_variable" name="testData" typeRef="tTestData"/>
+  </inputData>
+  <decision id="_decision" name="generated_rule">
+    <variable id="_decision_variable" name="generated_rule" typeRef="tRecommendation"/>
+    <informationRequirement id="_requirement_1">
+      <requiredInput href="#_input_1"/>
+    </informationRequirement>
+    <decisionTable id="_table" hitPolicy="FIRST">
+      <input id="_table_input_1" label="testData.customer.name">
+        <inputExpression id="_table_input_1_expression" typeRef="string">
+          <text>testData.customer.name</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_2" label="testData.customer.age">
+        <inputExpression id="_table_input_2_expression" typeRef="number">
+          <text>testData.customer.age</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_3" label="testData.customer.vip">
+        <inputExpression id="_table_input_3_expression" typeRef="boolean">
+          <text>testData.customer.vip</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_4" label="testData.customer.birthday">
+        <inputExpression id="_table_input_4_expression" typeRef="date">
+          <text>testData.customer.birthday</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_5" label="testData.customer.lastContact">
+        <inputExpression id="_table_input_5_expression" typeRef="date and time">
+          <text>testData.customer.lastContact</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_6" label="testData.customer.tags">
+        <inputExpression id="_table_input_6_expression" typeRef="tStringList">
+          <text>testData.customer.tags</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_7" label="testData.customer.address.city">
+        <inputExpression id="_table_input_7_expression" typeRef="string">
+          <text>testData.customer.address.city</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_8" label="testData.customer.address.country">
+        <inputExpression id="_table_input_8_expression" typeRef="string">
+          <text>testData.customer.address.country</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_9" label="testData.amount">
+        <inputExpression id="_table_input_9_expression" typeRef="number">
+          <text>testData.amount</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_10" label="testData.purchaseAmount">
+        <inputExpression id="_table_input_10_expression" typeRef="number">
+          <text>testData.purchaseAmount</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_11" label="testData.type">
+        <inputExpression id="_table_input_11_expression" typeRef="string">
+          <text>testData.type</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_12" label="testData.quantity">
+        <inputExpression id="_table_input_12_expression" typeRef="number">
+          <text>testData.quantity</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_13" label="testData.orderDate">
+        <inputExpression id="_table_input_13_expression" typeRef="date">
+          <text>testData.orderDate</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_14" label="testData.orderedAt">
+        <inputExpression id="_table_input_14_expression" typeRef="date and time">
+          <text>testData.orderedAt</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_15" label="testData.openingTime">
+        <inputExpression id="_table_input_15_expression" typeRef="time">
+          <text>testData.openingTime</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_16" label="testData.positions">
+        <inputExpression id="_table_input_16_expression" typeRef="tAddressList">
+          <text>testData.positions</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_17" label="testData.discount">
+        <inputExpression id="_table_input_17_expression" typeRef="number">
+          <text>testData.discount</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_18" label="testData.approved">
+        <inputExpression id="_table_input_18_expression" typeRef="boolean">
+          <text>testData.approved</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_19" label="testData.nextStep">
+        <inputExpression id="_table_input_19_expression" typeRef="string">
+          <text>testData.nextStep</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_20" label="testData.dueDate">
+        <inputExpression id="_table_input_20_expression" typeRef="date">
+          <text>testData.dueDate</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_21" label="testData.deliveredAt">
+        <inputExpression id="_table_input_21_expression" typeRef="date and time">
+          <text>testData.deliveredAt</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_22" label="testData.recommendation.product">
+        <inputExpression id="_table_input_22_expression" typeRef="string">
+          <text>testData.recommendation.product</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_23" label="testData.recommendation.score">
+        <inputExpression id="_table_input_23_expression" typeRef="number">
+          <text>testData.recommendation.score</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_24" label="testData.recommendation.validUntil">
+        <inputExpression id="_table_input_24_expression" typeRef="date">
+          <text>testData.recommendation.validUntil</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_25" label="testData.labels">
+        <inputExpression id="_table_input_25_expression" typeRef="tStringList">
+          <text>testData.labels</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_26" label="testData.points">
+        <inputExpression id="_table_input_26_expression" typeRef="number">
+          <text>testData.points</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_27" label="testData.errorCode">
+        <inputExpression id="_table_input_27_expression" typeRef="string">
+          <text>testData.errorCode</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_28" label="testData.errorMessage">
+        <inputExpression id="_table_input_28_expression" typeRef="string">
+          <text>testData.errorMessage</text>
+        </inputExpression>
+      </input>
+      <output id="_table_output_1" name="product" typeRef="string"/>
+      <output id="_table_output_2" name="score" typeRef="number"/>
+      <output id="_table_output_3" name="validUntil" typeRef="date"/>
+      <annotation name="Description"/>
+      <rule id="_rule">
+        <inputEntry id="_rule_input_1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_4">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_5">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_6">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_7">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_8">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_9">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_10">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_11">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_12">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_13">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_14">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_15">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_16">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_17">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_18">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_19">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_20">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_21">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_22">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_23">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_24">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_25">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_26">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_27">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_input_28">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_rule_output_1">
+          <text>&quot;&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_output_2">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="_rule_output_3">
+          <text>null</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Placeholder: matches everything. Add your rules above this one.</text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_diagram" name="Default diagram" useAlternativeInputDataShape="false">
+      <dmndi:DMNShape id="_decision_shape" dmnElementRef="_decision" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="60" y="80" width="160" height="80"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_input_1_shape" dmnElementRef="_input_1" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="60" y="300" width="160" height="80"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="_requirement_1_edge" dmnElementRef="_requirement_1" sourceElement="_input_1_shape" targetElement="_decision_shape">
+        <di:waypoint x="140" y="300"/>
+        <di:waypoint x="140" y="160"/>
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>

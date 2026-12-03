@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20230324/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" id="_definitions" name="template-rule" namespace="https://axonivy.com/dmn/template-rule" expressionLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20230324/FEEL/" exporter="Axon Ivy">
+  <description>Rename the input and the output, then add your rules.</description>
+  <inputData id="_input_1" name="input">
+    <variable id="_input_1_variable" name="input" typeRef="string"/>
+  </inputData>
+  <decision id="_decision" name="output">
+    <variable id="_decision_variable" name="output" typeRef="string"/>
+    <informationRequirement id="_requirement_1">
+      <requiredInput href="#_input_1"/>
+    </informationRequirement>
+    <decisionTable id="_table" hitPolicy="FIRST">
+      <input id="_table_input_1" label="input">
+        <inputExpression id="_table_input_1_expression" typeRef="string">
+          <text>input</text>
+        </inputExpression>
+      </input>
+      <output id="_table_output_1" label="output"/>
+      <annotation name="Description"/>
+      <rule id="_rule">
+        <inputEntry id="_rule_input_1">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_rule_output_1">
+          <text>&quot;&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Placeholder: matches everything. Add your rules above this one.</text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_diagram" name="Default diagram" useAlternativeInputDataShape="false">
+      <dmndi:DMNShape id="_decision_shape" dmnElementRef="_decision" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="60" y="80" width="160" height="80"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_input_1_shape" dmnElementRef="_input_1" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="60" y="300" width="160" height="80"/>
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="_requirement_1_edge" dmnElementRef="_requirement_1" sourceElement="_input_1_shape" targetElement="_decision_shape">
+        <di:waypoint x="140" y="300"/>
+        <di:waypoint x="140" y="160"/>
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
