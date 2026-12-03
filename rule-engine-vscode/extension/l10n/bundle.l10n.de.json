@@ -1,0 +1,9 @@
+{
+  "Only letters, digits, and underscores are allowed -- Separate by single \".\" or \"-\" -- No spaces -- Cannot be empty": "Nur Buchstaben, Ziffern und Unterstriche sind zulässig. Trennen Sie Segmente mit einem einzelnen „.“ oder „-“. Leerzeichen sind nicht zulässig. Das Feld darf nicht leer sein.",
+  "A DMN rule with this name already exists: {0}": "Eine DMN-Regel mit diesem Namen ist bereits vorhanden: {0}",
+  "New DMN Rule": "Neue DMN-Regel",
+  "Select one of the available projects": "Eines der verfügbaren Projekte auswählen",
+  "Enter a rule name, e.g. member-discount": "Geben Sie einen Regelnamen ein, z. B. member-discount",
+  "DMN Rule {0}": "DMN-Regel {0}",
+  "{0} has no field that can be a column of a decision table.": "{0} hat kein Feld, das eine Spalte einer Entscheidungstabelle sein kann."
+}

@@ -1,0 +1,16 @@
+{
+  "create": "Entscheidungstabelle erstellen",
+  "error": "Ein Fehler ist aufgetreten: {{- error}}",
+  "input": "Eingabe",
+  "inputHelp": "Die Datenklasse, die die Entscheidung liest: Jeder ihrer Werte wird zu einer Eingabespalte, auch die der Datenklassen, die sie enthält.",
+  "intro": "Wählen Sie eine Datenklasse als Eingabe und eine als Ausgabe: Ihre Felder werden zu den Spalten der Entscheidungstabelle. Verwendet werden Texte, Zahlen, Wahrheitswerte, Datums- und Zeitwerte, Listen und weitere Datenklassen; Felder anderer Typen werden ausgelassen.",
+  "leftOut": "ausgelassen",
+  "noDataClassFound": "Keine Datenklasse gefunden",
+  "noDataClasses": "In diesem Projekt und in seinen Projektabhängigkeiten wurde keine Datenklasse gefunden. Überspringen Sie diesen Schritt und legen Sie die Eingaben und Ausgaben im DMN-Editor fest.",
+  "noSupportedField": "{{dataClass}} hat kein Feld, das eine Spalte einer Entscheidungstabelle sein kann.",
+  "output": "Ausgabe",
+  "outputHelp": "Die Datenklasse, die die Entscheidung füllt: Jedes ihrer Felder wird zu einer Ausgabespalte.",
+  "searchPlaceholder": "Datenklasse suchen, z. B. Invoice",
+  "skip": "Überspringen, Standardtabelle behalten",
+  "title": "Eingaben und Ausgaben von {{model}}"
+}

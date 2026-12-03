@@ -1,0 +1,6 @@
+{
+  "extension.displayName": "Axon Ivy DMN ルール",
+  "extension.description": "Axon Ivy プロジェクトの DMN ルール: プロジェクトのデータクラスからデシジョンテーブルを作成します。",
+  "command.newDmnRule": "新しい DMN ルール",
+  "category.axonIvy": "Axon Ivy"
+}
