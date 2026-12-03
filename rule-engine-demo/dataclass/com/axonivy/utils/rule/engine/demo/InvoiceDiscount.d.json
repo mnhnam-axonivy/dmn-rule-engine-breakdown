@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName": "InvoiceDiscount",
+  "namespace": "com.axonivy.utils.rule.engine.demo",
+  "comment": "What the rules of invoice-discount decide: the output data class of New DMN Rule. The Business Rule Task maps each of its columns to the field of the invoice with the same name.",
+  "fields": [
+    {
+      "name": "discountPercent",
+      "type": "java.math.BigDecimal"
+    },
+    {
+      "name": "discountReason"
+    },
+    {
+      "name": "specialDiscountPercent",
+      "type": "java.math.BigDecimal"
+    },
+    {
+      "name": "specialDiscountReason"
+    }
+  ]
+}

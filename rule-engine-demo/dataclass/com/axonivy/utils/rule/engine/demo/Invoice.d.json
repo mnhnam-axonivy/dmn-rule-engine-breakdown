@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName": "Invoice",
+  "namespace": "com.axonivy.utils.rule.engine.demo",
+  "comment": "An invoice with its lines: the one input of the rules of invoice-discount. The Business Rule Task maps the columns of their result, an InvoiceDiscount, to the discount fields.",
+  "fields": [
+    {
+      "name": "number"
+    },
+    {
+      "name": "customer",
+      "comment": "The rules do not read it: a rule owner may add it as an input in the Portal."
+    },
+    {
+      "name": "customerTier",
+      "comment": "Standard, Silver, Gold or Platinum. An input of the rules."
+    },
+    {
+      "name": "lines",
+      "type": "List<com.axonivy.utils.rule.engine.demo.InvoiceLine>",
+      "comment": "The rules count them by category."
+    },
+    {
+      "name": "orderAmount",
+      "type": "java.math.BigDecimal",
+      "comment": "The sum of the lines. An input of the rules."
+    },
+    {
+      "name": "discountPercent",
+      "type": "java.math.BigDecimal",
+      "comment": "Decided by the rules"
+    },
+    {
+      "name": "discountReason",
+      "comment": "Decided by the rules: which rule gave the discount"
+    },
+    {
+      "name": "discountAmount",
+      "type": "java.math.BigDecimal"
+    },
+    {
+      "name": "specialDiscountPercent",
+      "type": "java.math.BigDecimal",
+      "comment": "Decided by the rules from the lines, on top of the discount"
+    },
+    {
+      "name": "specialDiscountReason",
+      "comment": "Decided by the rules: which rule gave the special discount"
+    },
+    {
+      "name": "specialDiscountAmount",
+      "type": "java.math.BigDecimal"
+    },
+    {
+      "name": "total",
+      "type": "java.math.BigDecimal",
+      "comment": "The order amount less both discounts"
+    }
+  ]
+}

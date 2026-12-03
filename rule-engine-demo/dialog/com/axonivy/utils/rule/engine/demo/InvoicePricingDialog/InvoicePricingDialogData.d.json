@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName": "InvoicePricingDialogData",
+  "namespace": "com.axonivy.utils.rule.engine.demo.InvoicePricingDialog",
+  "fields": [
+    {
+      "name": "invoice",
+      "type": "com.axonivy.utils.rule.engine.demo.Invoice",
+      "comment": "What the user edits, and what the rules decided at the last Apply"
+    },
+    {
+      "name": "errorCode"
+    },
+    {
+      "name": "errorMessage"
+    },
+    {
+      "name": "lastTotal",
+      "type": "java.math.BigDecimal",
+      "comment": "The total of the last Apply"
+    },
+    {
+      "name": "previousTotal",
+      "type": "java.math.BigDecimal",
+      "comment": "The total of the Apply before"
+    },
+    {
+      "name": "ruleVersion",
+      "type": "java.lang.Integer",
+      "comment": "The version of the model that decided, null if none did"
+    },
+    {
+      "name": "tables",
+      "type": "List<com.axonivy.utils.rule.engine.demo.RuleTable>",
+      "comment": "The decision tables of that version, with the rule that matched"
+    }
+  ]
+}

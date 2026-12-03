@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName": "RuleTable",
+  "namespace": "com.axonivy.utils.rule.engine.demo",
+  "comment": "A decision table of the model, as the page shows it.",
+  "fields": [
+    {
+      "name": "decision"
+    },
+    {
+      "name": "hitPolicy"
+    },
+    {
+      "name": "inputs",
+      "type": "List<String>",
+      "comment": "The labels of the input columns"
+    },
+    {
+      "name": "inputExpressions",
+      "type": "List<String>",
+      "comment": "The FEEL of each input column, e.g. a count of the lines of a category"
+    },
+    {
+      "name": "outputs",
+      "type": "List<String>"
+    },
+    {
+      "name": "rules",
+      "type": "List<com.axonivy.utils.rule.engine.demo.RuleRow>"
+    }
+  ]
+}
