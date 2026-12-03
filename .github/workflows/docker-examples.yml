@@ -1,0 +1,34 @@
+name: Docker examples
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docker-examples/**'
+      - 'rule-engine-demo/dmn/**'
+      - '.github/workflows/docker-examples.yml'
+  pull_request:
+    paths:
+      - 'docker-examples/**'
+      - 'rule-engine-demo/dmn/**'
+      - '.github/workflows/docker-examples.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  engines:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start the DMN engines
+        run: |
+          docker compose -f docker-examples/jit-executor/compose.yaml up -d
+          docker compose -f docker-examples/dmn-engine/compose.yaml up -d --build
+      - name: Check them
+        run: docker-examples/smoke-test.sh
+      - name: Show their logs
+        if: failure()
+        run: |
+          docker compose -f docker-examples/jit-executor/compose.yaml logs
+          docker compose -f docker-examples/dmn-engine/compose.yaml logs
