@@ -1,0 +1,41 @@
+{
+  "name": "@axonivy/dmn-rule-engine-root",
+  "private": true,
+  "engines": {
+    "node": ">=24.11"
+  },
+  "scripts": {
+    "preinstall": "npx only-allow pnpm",
+    "check": "pnpm run type && pnpm run lint:ci && pnpm run format:check && pnpm run test:ci && pnpm run i18n:ci",
+    "build": "pnpm run -r build",
+    "build:production": "pnpm run -r build:production",
+    "clean": "pnpm run -r clean",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint",
+    "lint:ci": "eslint -o eslint.xml -f checkstyle",
+    "lint:fix": "eslint --fix",
+    "lint:inspect": "eslint --inspect-config",
+    "i18n": "x18n check --fix --only missing-key && x18n fill",
+    "i18n:ci": "x18n check --strict",
+    "package": "pnpm run build:production && pnpm run --filter dmn-rule-engine package",
+    "test": "pnpm run -r test",
+    "test:ci": "pnpm run -r test:ci",
+    "type": "pnpm run -r type",
+    "update:axonivy:next": "pnpm update -r @axonivy",
+    "watch": "pnpm run -r --parallel watch"
+  },
+  "devDependencies": {
+    "@axonivy/eslint-config": "next-14.0.3",
+    "@axonivy/prettier-config": "next-14.0.3",
+    "@axonivy/ts-config": "next-14.0.3",
+    "@types/node": "26.6.6",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "@x18n/cli": "^0.1.14",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
+    "rimraf": "6.1.4",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  },
+  "prettier": "@axonivy/prettier-config"
+}

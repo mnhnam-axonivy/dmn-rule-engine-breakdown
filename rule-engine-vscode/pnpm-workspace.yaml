@@ -1,0 +1,18 @@
+packages:
+  - webviews/*
+  - extension
+minimumReleaseAgeExclude:
+  - '@axonivy/*'
+preferWorkspacePackages: true
+publicHoistPattern:
+  - eslint
+registries:
+  '@axonivy': 'https://npmjs-registry.ivyteam.ch/'
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 43200 # minutes (30 days)
+allowBuilds:
+  '@vscode/vsce-sign': false
+  esbuild: false
+  keytar: false
+verifyDepsBeforeRun: warn
+autoDedupe: true

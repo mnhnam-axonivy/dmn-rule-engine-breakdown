@@ -1,0 +1,75 @@
+{
+  "name": "dmn-rule-engine",
+  "private": true,
+  "preview": true,
+  "version": "14.0.1",
+  "displayName": "%extension.displayName%",
+  "description": "%extension.description%",
+  "publisher": "axonivy",
+  "author": "Axon Ivy AG",
+  "type": "module",
+  "homepage": "https://developer.axonivy.com/",
+  "repository": {
+    "url": "https://github.com/mnhnam-axonivy/dmn-rule-engine"
+  },
+  "main": "./dist/extension.js",
+  "engines": {
+    "vscode": "^1.136.1"
+  },
+  "l10n": "./l10n",
+  "categories": [
+    "Other"
+  ],
+  "extensionDependencies": [
+    "axonivy.vscode-designer-14"
+  ],
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "dmnRuleEngine.newDmnRule",
+        "title": "%command.newDmnRule%",
+        "category": "%category.axonIvy%"
+      }
+    ],
+    "menus": {
+      "explorer.ivy.new": [
+        {
+          "command": "dmnRuleEngine.newDmnRule",
+          "when": "ivy:hasIvyProjects",
+          "group": "3@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "dmnRuleEngine.newDmnRule",
+          "when": "ivy:hasIvyProjects"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mts",
+    "build:production": "node esbuild.mts --production",
+    "clean": "rimraf lib dist *.tsbuildinfo",
+    "package": "vsce package --no-dependencies",
+    "test": "vitest",
+    "test:ci": "vitest run",
+    "type": "tsc --noEmit",
+    "watch": "node esbuild.mts --watch"
+  },
+  "dependencies": {
+    "dom-serializer": "3.1.1",
+    "domhandler": "6.0.1",
+    "fast-xml-parser": "5.12.0",
+    "htmlparser2": "12.0.0",
+    "vscode-messenger": "0.4.5",
+    "vscode-messenger-common": "0.4.5"
+  },
+  "devDependencies": {
+    "@types/vscode": "1.98.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "vitest": "5.1.0"
+  }
+}

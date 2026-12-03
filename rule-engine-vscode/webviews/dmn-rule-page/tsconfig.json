@@ -1,0 +1,11 @@
+{
+  "extends": "@axonivy/ts-config/integration",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "lib",
+    "types": ["vite/client"],
+    "jsx": "react-jsx"
+  },
+  "include": ["src"],
+  "files": ["vite.config.ts"]
+}
