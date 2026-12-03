@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/14.0/config/rest-clients.json
+RestClients:
+  # The external DMN engine at RuleEngine.Url: configure TLS and authentication here.
+  ruleEngine:
+    # Placeholder: RuntimeUrlFeature sends each call to RuleEngine.Url.
+    Url: http://localhost:8090
+    Features:
+      - ch.ivyteam.ivy.rest.client.mapper.JsonFeature
+      - com.axonivy.utils.rule.engine.engine.internal.RuntimeUrlFeature
+    Properties:
+      # newer engines may answer unknown fields
+      JSON.Deserialization.FAIL_ON_UNKNOWN_PROPERTIES: false
+      # keeps decimal results exact
+      JSON.Deserialization.USE_BIG_DECIMAL_FOR_FLOATS: true
