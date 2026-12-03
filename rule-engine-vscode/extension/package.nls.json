@@ -1,0 +1,6 @@
+{
+  "extension.displayName": "Axon Ivy DMN Rules",
+  "extension.description": "DMN rules for Axon Ivy projects: decision tables from the data classes of a project.",
+  "command.newDmnRule": "New DMN Rule",
+  "category.axonIvy": "Axon Ivy"
+}
