@@ -1,0 +1,16 @@
+{
+  "create": "Create decision table",
+  "error": "An error has occurred: {{- error}}",
+  "input": "Input",
+  "inputHelp": "The data class the decision reads: each of its values becomes an input column, also those of the data classes it contains.",
+  "intro": "Choose a data class as input and one as output: their fields become the columns of the decision table. Texts, numbers, truth values, dates, times, lists and other data classes are used; fields of other types are left out.",
+  "leftOut": "left out",
+  "noDataClassFound": "No data class found",
+  "noDataClasses": "No data class was found in this project or in its project dependencies. Skip, and define the inputs and outputs in the DMN editor.",
+  "noSupportedField": "{{dataClass}} has no field that can be a column of a decision table.",
+  "output": "Output",
+  "outputHelp": "The data class the decision fills: each of its fields becomes an output column.",
+  "searchPlaceholder": "Search a data class, e.g. Invoice",
+  "skip": "Skip, keep the default table",
+  "title": "Inputs and outputs of {{model}}"
+}
