@@ -1,0 +1,12 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/data-class.json",
+  "simpleName" : "RuleEngineJitData",
+  "namespace" : "com.axonivy.utils.rule.engine.jit",
+  "comment" : "The data of the process RuleEngineJit, through which the connector finds the DMN engine of this project",
+  "fields" : [ {
+    "name" : "engine",
+    "type" : "Object",
+    "comment" : "The DMN engine of this project: com.axonivy.utils.rule.engine.jit.JitDmnEngine",
+    "modifiers" : [ ]
+  } ]
+}

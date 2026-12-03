@@ -1,0 +1,56 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/14.0/project/process.json",
+  "id" : "19C3A1E0B7D24F51",
+  "kind" : "CALLABLE_SUB",
+  "config" : {
+    "data" : "com.axonivy.utils.rule.engine.jit.RuleEngineJitData"
+  },
+  "elements" : [
+    {
+      "id" : "f0",
+      "type" : "CallSubStart",
+      "name" : "ruleEngineJit()",
+      "config" : {
+        "signature" : "ruleEngineJit",
+        "result" : {
+          "params" : [
+            {
+              "name" : "engine",
+              "type" : "Object",
+              "desc" : "The DMN engine of the Kogito JIT executor in this JVM, a com.axonivy.utils.rule.engine.engine.DmnEngine"
+            }
+          ],
+          "map" : {
+            "result.engine" : "com.axonivy.utils.rule.engine.jit.JitDmnEngine.instance()"
+          }
+        }
+      },
+      "visual" : {
+        "at" : {
+          "x" : 96,
+          "y" : 64
+        },
+        "labelOffset" : {
+          "x" : 13,
+          "y" : 37
+        }
+      },
+      "connect" : [
+        {
+          "id" : "f100",
+          "to" : "f1"
+        }
+      ]
+    },
+    {
+      "id" : "f1",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : {
+          "x" : 288,
+          "y" : 64
+        }
+      }
+    }
+  ]
+}
