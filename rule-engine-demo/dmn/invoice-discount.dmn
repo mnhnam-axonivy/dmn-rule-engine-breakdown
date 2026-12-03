@@ -1,0 +1,601 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20240513/MODEL/" xmlns:dmndi="https://www.omg.org/spec/DMN/20230324/DMNDI/" xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/" xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/" xmlns:feel="https://www.omg.org/spec/DMN/20240513/FEEL/" xmlns:kie="https://kie.org/dmn/extensions/1.0" id="_definitions" name="invoice-discount" namespace="https://axonivy.com/dmn/invoice-discount" expressionLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/" typeLanguage="https://www.omg.org/spec/DMN/20240513/FEEL/" exporter="Axon Ivy">
+  <description>Created with New DMN Rule. Input: com.axonivy.utils.rule.engine.demo.Invoice. Output: com.axonivy.utils.rule.engine.demo.InvoiceDiscount.</description>
+  <itemDefinition id="_type_1" name="tInvoice" isCollection="false">
+    <itemComponent id="_type_1_1" name="number" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_2" name="customer" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_3" name="customerTier" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_4" name="lines" isCollection="false">
+      <typeRef>tInvoiceLineList</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_5" name="orderAmount" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_6" name="discountPercent" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_7" name="discountReason" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_8" name="discountAmount" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_9" name="specialDiscountPercent" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_10" name="specialDiscountReason" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_11" name="specialDiscountAmount" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_1_12" name="total" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <itemDefinition id="_type_2" name="tInvoiceLine" isCollection="false">
+    <itemComponent id="_type_2_1" name="product" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_2_2" name="category" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_2_3" name="quantity" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_2_4" name="unitPrice" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_2_5" name="amount" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <itemDefinition id="_type_3" name="tInvoiceLineList" isCollection="true">
+    <typeRef>tInvoiceLine</typeRef>
+  </itemDefinition>
+  <itemDefinition id="_type_4" name="tInvoiceDiscount" isCollection="false">
+    <itemComponent id="_type_4_1" name="discountPercent" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_4_2" name="discountReason" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_4_3" name="specialDiscountPercent" isCollection="false">
+      <typeRef>number</typeRef>
+    </itemComponent>
+    <itemComponent id="_type_4_4" name="specialDiscountReason" isCollection="false">
+      <typeRef>string</typeRef>
+    </itemComponent>
+  </itemDefinition>
+  <decision id="_decision" name="invoice_discount">
+    <variable id="_decision_variable" name="invoice_discount" typeRef="tInvoiceDiscount" />
+    <informationRequirement id="_requirement_1">
+      <requiredInput href="#_input_1" />
+    </informationRequirement>
+    <decisionTable id="_table" hitPolicy="FIRST">
+      <input id="_table_input_3" label="invoice.customerTier">
+        <inputExpression id="_table_input_3_expression" typeRef="string">
+          <text>invoice.customerTier</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_5" label="invoice.orderAmount">
+        <inputExpression id="_table_input_5_expression" typeRef="number">
+          <text>invoice.orderAmount</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_4" label="accessory lines">
+        <inputExpression id="_table_input_4_expression" typeRef="number">
+          <text>count(invoice.lines[category = &quot;Accessories&quot;])</text>
+        </inputExpression>
+      </input>
+      <input id="_table_input_13" label="categories">
+        <inputExpression id="_table_input_13_expression" typeRef="number">
+          <text>count(distinct values(invoice.lines.category))</text>
+        </inputExpression>
+      </input>
+      <output id="_table_output_1" name="discountPercent" typeRef="number" />
+      <output id="_table_output_2" name="discountReason" typeRef="string" />
+      <output id="_table_output_3" name="specialDiscountPercent" typeRef="number" />
+      <output id="_table_output_4" name="specialDiscountReason" typeRef="string" />
+      <annotation name="Description" />
+      <rule id="_rule_1">
+        <inputEntry id="_rule_1_input_1">
+          <text>&quot;Platinum&quot;</text>
+        </inputEntry>
+        <inputEntry id="_rule_1_input_2">
+          <text>&gt;= 10000</text>
+        </inputEntry>
+        <inputEntry id="_rule_1_input_3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_1_input_4">
+          <text>&gt;= 4</text>
+        </inputEntry>
+        <outputEntry id="_rule_1_output_1">
+          <text>22</text>
+        </outputEntry>
+        <outputEntry id="_rule_1_output_2">
+          <text>&quot;Platinum, order of 10,000 or more&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_1_output_3">
+          <text>0.5</text>
+        </outputEntry>
+        <outputEntry id="_rule_1_output_4">
+          <text>&quot;Complete workplace: 4 categories&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Platinum, 10,000 or more, complete workplace</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_2">
+        <inputEntry id="_rule_2_input_1">
+          <text>&quot;Platinum&quot;</text>
+        </inputEntry>
+        <inputEntry id="_rule_2_input_2">
+          <text>&gt;= 10000</text>
+        </inputEntry>
+        <inputEntry id="_rule_2_input_3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_2_input_4">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_rule_2_output_1">
+          <text>22</text>
+        </outputEntry>
+        <outputEntry id="_rule_2_output_2">
+          <text>&quot;Platinum, order of 10,000 or more&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_2_output_3">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="_rule_2_output_4">
+          <text>&quot;No special discount&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Platinum, 10,000 or more</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_3">
+        <inputEntry id="_rule_3_input_1">
+          <text>&quot;Platinum&quot;</text>
+        </inputEntry>
+        <inputEntry id="_rule_3_input_2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_3_input_3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_3_input_4">
+          <text>&gt;= 4</text>
+        </inputEntry>
+        <outputEntry id="_rule_3_output_1">
+          <text>8</text>
+        </outputEntry>
+        <outputEntry id="_rule_3_output_2">
+          <text>&quot;Platinum customer&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_3_output_3">
+          <text>0.5</text>
+        </outputEntry>
+        <outputEntry id="_rule_3_output_4">
+          <text>&quot;Complete workplace: 4 categories&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Platinum, complete workplace</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_4">
+        <inputEntry id="_rule_4_input_1">
+          <text>&quot;Platinum&quot;</text>
+        </inputEntry>
+        <inputEntry id="_rule_4_input_2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_4_input_3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_4_input_4">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_rule_4_output_1">
+          <text>8</text>
+        </outputEntry>
+        <outputEntry id="_rule_4_output_2">
+          <text>&quot;Platinum customer&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_4_output_3">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="_rule_4_output_4">
+          <text>&quot;No special discount&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Platinum</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_5">
+        <inputEntry id="_rule_5_input_1">
+          <text>&quot;Gold&quot;</text>
+        </inputEntry>
+        <inputEntry id="_rule_5_input_2">
+          <text>&gt;= 10000</text>
+        </inputEntry>
+        <inputEntry id="_rule_5_input_3">
+          <text>&gt;= 3</text>
+        </inputEntry>
+        <inputEntry id="_rule_5_input_4">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_rule_5_output_1">
+          <text>8</text>
+        </outputEntry>
+        <outputEntry id="_rule_5_output_2">
+          <text>&quot;Gold, order of 10,000 or more&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_5_output_3">
+          <text>1</text>
+        </outputEntry>
+        <outputEntry id="_rule_5_output_4">
+          <text>&quot;Gold, 3 or more accessory lines&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Gold, 10,000 or more, accessory bundle</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_6">
+        <inputEntry id="_rule_6_input_1">
+          <text>&quot;Gold&quot;</text>
+        </inputEntry>
+        <inputEntry id="_rule_6_input_2">
+          <text>&gt;= 10000</text>
+        </inputEntry>
+        <inputEntry id="_rule_6_input_3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_6_input_4">
+          <text>&gt;= 4</text>
+        </inputEntry>
+        <outputEntry id="_rule_6_output_1">
+          <text>8</text>
+        </outputEntry>
+        <outputEntry id="_rule_6_output_2">
+          <text>&quot;Gold, order of 10,000 or more&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_6_output_3">
+          <text>0.5</text>
+        </outputEntry>
+        <outputEntry id="_rule_6_output_4">
+          <text>&quot;Complete workplace: 4 categories&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Gold, 10,000 or more, complete workplace</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_7">
+        <inputEntry id="_rule_7_input_1">
+          <text>&quot;Gold&quot;</text>
+        </inputEntry>
+        <inputEntry id="_rule_7_input_2">
+          <text>&gt;= 10000</text>
+        </inputEntry>
+        <inputEntry id="_rule_7_input_3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_7_input_4">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_rule_7_output_1">
+          <text>8</text>
+        </outputEntry>
+        <outputEntry id="_rule_7_output_2">
+          <text>&quot;Gold, order of 10,000 or more&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_7_output_3">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="_rule_7_output_4">
+          <text>&quot;No special discount&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Gold, 10,000 or more</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_8">
+        <inputEntry id="_rule_8_input_1">
+          <text>&quot;Gold&quot;</text>
+        </inputEntry>
+        <inputEntry id="_rule_8_input_2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_8_input_3">
+          <text>&gt;= 3</text>
+        </inputEntry>
+        <inputEntry id="_rule_8_input_4">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_rule_8_output_1">
+          <text>5</text>
+        </outputEntry>
+        <outputEntry id="_rule_8_output_2">
+          <text>&quot;Gold customer&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_8_output_3">
+          <text>1</text>
+        </outputEntry>
+        <outputEntry id="_rule_8_output_4">
+          <text>&quot;Gold, 3 or more accessory lines&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Gold, accessory bundle</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_9">
+        <inputEntry id="_rule_9_input_1">
+          <text>&quot;Gold&quot;</text>
+        </inputEntry>
+        <inputEntry id="_rule_9_input_2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_9_input_3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_9_input_4">
+          <text>&gt;= 4</text>
+        </inputEntry>
+        <outputEntry id="_rule_9_output_1">
+          <text>5</text>
+        </outputEntry>
+        <outputEntry id="_rule_9_output_2">
+          <text>&quot;Gold customer&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_9_output_3">
+          <text>0.5</text>
+        </outputEntry>
+        <outputEntry id="_rule_9_output_4">
+          <text>&quot;Complete workplace: 4 categories&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Gold, complete workplace</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_10">
+        <inputEntry id="_rule_10_input_1">
+          <text>&quot;Gold&quot;</text>
+        </inputEntry>
+        <inputEntry id="_rule_10_input_2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_10_input_3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_10_input_4">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_rule_10_output_1">
+          <text>5</text>
+        </outputEntry>
+        <outputEntry id="_rule_10_output_2">
+          <text>&quot;Gold customer&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_10_output_3">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="_rule_10_output_4">
+          <text>&quot;No special discount&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Gold</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_11">
+        <inputEntry id="_rule_11_input_1">
+          <text>&quot;Silver&quot;</text>
+        </inputEntry>
+        <inputEntry id="_rule_11_input_2">
+          <text>&gt;= 10000</text>
+        </inputEntry>
+        <inputEntry id="_rule_11_input_3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_11_input_4">
+          <text>&gt;= 4</text>
+        </inputEntry>
+        <outputEntry id="_rule_11_output_1">
+          <text>4</text>
+        </outputEntry>
+        <outputEntry id="_rule_11_output_2">
+          <text>&quot;Silver, order of 10,000 or more&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_11_output_3">
+          <text>0.5</text>
+        </outputEntry>
+        <outputEntry id="_rule_11_output_4">
+          <text>&quot;Complete workplace: 4 categories&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Silver, 10,000 or more, complete workplace</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_12">
+        <inputEntry id="_rule_12_input_1">
+          <text>&quot;Silver&quot;</text>
+        </inputEntry>
+        <inputEntry id="_rule_12_input_2">
+          <text>&gt;= 10000</text>
+        </inputEntry>
+        <inputEntry id="_rule_12_input_3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_12_input_4">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_rule_12_output_1">
+          <text>4</text>
+        </outputEntry>
+        <outputEntry id="_rule_12_output_2">
+          <text>&quot;Silver, order of 10,000 or more&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_12_output_3">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="_rule_12_output_4">
+          <text>&quot;No special discount&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Silver, 10,000 or more</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_13">
+        <inputEntry id="_rule_13_input_1">
+          <text>&quot;Silver&quot;</text>
+        </inputEntry>
+        <inputEntry id="_rule_13_input_2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_13_input_3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_13_input_4">
+          <text>&gt;= 4</text>
+        </inputEntry>
+        <outputEntry id="_rule_13_output_1">
+          <text>2</text>
+        </outputEntry>
+        <outputEntry id="_rule_13_output_2">
+          <text>&quot;Silver customer&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_13_output_3">
+          <text>0.5</text>
+        </outputEntry>
+        <outputEntry id="_rule_13_output_4">
+          <text>&quot;Complete workplace: 4 categories&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Silver, complete workplace</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_14">
+        <inputEntry id="_rule_14_input_1">
+          <text>&quot;Silver&quot;</text>
+        </inputEntry>
+        <inputEntry id="_rule_14_input_2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_14_input_3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_14_input_4">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_rule_14_output_1">
+          <text>2</text>
+        </outputEntry>
+        <outputEntry id="_rule_14_output_2">
+          <text>&quot;Silver customer&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_14_output_3">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="_rule_14_output_4">
+          <text>&quot;No special discount&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Silver</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_15">
+        <inputEntry id="_rule_15_input_1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_15_input_2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_15_input_3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_15_input_4">
+          <text>&gt;= 4</text>
+        </inputEntry>
+        <outputEntry id="_rule_15_output_1">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="_rule_15_output_2">
+          <text>&quot;No discount&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_15_output_3">
+          <text>0.5</text>
+        </outputEntry>
+        <outputEntry id="_rule_15_output_4">
+          <text>&quot;Complete workplace: 4 categories&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Any other customer, complete workplace</text>
+        </annotationEntry>
+      </rule>
+      <rule id="_rule_16">
+        <inputEntry id="_rule_16_input_1">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_16_input_2">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_16_input_3">
+          <text>-</text>
+        </inputEntry>
+        <inputEntry id="_rule_16_input_4">
+          <text>-</text>
+        </inputEntry>
+        <outputEntry id="_rule_16_output_1">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="_rule_16_output_2">
+          <text>&quot;No discount&quot;</text>
+        </outputEntry>
+        <outputEntry id="_rule_16_output_3">
+          <text>0</text>
+        </outputEntry>
+        <outputEntry id="_rule_16_output_4">
+          <text>&quot;No special discount&quot;</text>
+        </outputEntry>
+        <annotationEntry>
+          <text>Any other customer</text>
+        </annotationEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+  <inputData id="_input_1" name="invoice">
+    <variable id="_input_1_variable" name="invoice" typeRef="tInvoice" />
+  </inputData>
+  <dmndi:DMNDI>
+    <dmndi:DMNDiagram id="_diagram" name="Default diagram" useAlternativeInputDataShape="false">
+      <di:extension>
+        <kie:ComponentsWidthsExtension>
+          <kie:ComponentWidths dmnElementRef="_table">
+            <kie:width>100</kie:width>
+            <kie:width>100</kie:width>
+            <kie:width>158</kie:width>
+            <kie:width>354</kie:width>
+            <kie:width>337</kie:width>
+          </kie:ComponentWidths>
+        </kie:ComponentsWidthsExtension>
+      </di:extension>
+      <dmndi:DMNShape id="_decision_shape" dmnElementRef="_decision" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="60" y="80" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNShape id="_input_1_shape" dmnElementRef="_input_1" isCollapsed="false" isListedInputData="false">
+        <dc:Bounds x="60" y="300" width="160" height="80" />
+      </dmndi:DMNShape>
+      <dmndi:DMNEdge id="_requirement_1_edge" dmnElementRef="_requirement_1" sourceElement="_input_1_shape" targetElement="_decision_shape">
+        <di:waypoint x="140" y="300" />
+        <di:waypoint x="140" y="160" />
+      </dmndi:DMNEdge>
+    </dmndi:DMNDiagram>
+  </dmndi:DMNDI>
+</definitions>
