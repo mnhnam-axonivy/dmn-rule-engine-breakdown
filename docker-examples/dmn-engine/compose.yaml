@@ -1,0 +1,15 @@
+# KIE decision service with the models compiled in: rebuild it after changing them.
+#   docker compose up -d --build
+#   RuleEngine.Url: http://localhost:8091
+services:
+  dmn-engine:
+    build:
+      context: .
+      additional_contexts:
+        # the dmn folder of the Ivy project
+        models: ../../rule-engine-demo/dmn
+    image: axonivy-rule-engine-dmn-engine:latest
+    # no authentication: only this host reaches it
+    ports:
+      - 127.0.0.1:8091:8080
+    restart: unless-stopped
