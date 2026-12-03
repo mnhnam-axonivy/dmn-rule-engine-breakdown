@@ -1,0 +1,9 @@
+node_modules/
+src/
+lib/
+**/*.map
+esbuild.mts
+report.xml
+vitest.config.ts
+tsconfig.json
+*.tsbuildinfo

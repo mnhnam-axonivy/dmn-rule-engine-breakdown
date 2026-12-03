@@ -1,0 +1,12 @@
+{
+  "extends": "@axonivy/ts-config/base",
+  "compilerOptions": {
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": ".",
+    "outDir": "lib",
+    "resolveJsonModule": true,
+    "types": ["node"]
+  },
+  "include": ["src"],
+  "files": ["esbuild.mts", "vitest.config.ts"]
+}
